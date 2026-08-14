@@ -6,6 +6,7 @@ import {
   MapTrifold,
   SignOut,
   SquaresFour,
+  UserCircle,
   X,
 } from "@phosphor-icons/react";
 import Link from "next/link";
@@ -25,11 +26,15 @@ type AppUser = {
 
 function navItems(role: AppUser["role"]) {
   if (role === "admin") {
-    return [{ href: "/admin", label: "Stats", icon: ChartBar }];
+    return [
+      { href: "/admin", label: "Stats", icon: ChartBar },
+      { href: "/profile", label: "Profile", icon: UserCircle },
+    ];
   }
   return [
     { href: "/dashboard", label: "Dashboard", icon: SquaresFour },
     { href: "/plots", label: "Plots", icon: MapTrifold },
+    { href: "/profile", label: "Profile", icon: UserCircle },
   ];
 }
 

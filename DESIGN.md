@@ -214,7 +214,7 @@ CTA intent lock:
 ```
 
 - Desktop: 240px left sidebar, `surface` fill, 1px right `line`, sticky full height. Content stays `max-w-6xl`.
-- Nav: Dashboard, Plots. Admin sees Stats only.
+- Nav: Dashboard, Plots, Profile. Admin sees Stats and Profile.
 - User block at the bottom of the sidebar: name, location if set, theme toggle, Log out.
 - Mobile `< 768px`: 64px top bar with wordmark + hamburger. Sheet from the left with the same items. Primary page CTA stays on the page, not inside the sheet.
 
@@ -258,13 +258,13 @@ Hero rules:
 - Top padding max `pt-24`.
 - Mobile: image below copy, full width, 4:3, then CTAs stay with the copy (above the fold).
 
-Below the hero (one section, no second CTA intent):
+Below the hero:
 
-1. **Log costs** - seed, fertiliser, labour, the rest
-2. **Log harvest** - quantity and market price in the plot unit
-3. **Read the margin** - unit cost, revenue, profit
+1. Full-width sample band: cost, revenue, profit, margin from the maize seed math.
+2. Asymmetric 2+1 bento: field photo + costs, harvest well, sample KPI.
+3. Two-column record list (plots, costs, harvest and charts) plus a harvest photograph. Not three equal white cards.
 
-Layout: 3-column on `md`, stacked on mobile. Not three equal white cards. First cell gets a cropped field photo, second a quiet `surface-muted` well, third a sample KPI (from seed math, labelled as sample): `GH₵ 2,000` profit, `62.5%` margin.
+No second CTA intent. Primary remains Register. Secondary remains Sign in.
 
 **Hero image:** real photograph of a Ghanaian maize or vegetable plot, landscape, no text overlay, no pill labels. Until an asset exists, use a labelled slot:
 
@@ -276,16 +276,22 @@ Do not fake a dashboard out of divs in the hero.
 
 ### 8.2 Register / Login
 
-Centered `max-w-md` card on canvas. Wordmark above. Title: `Register` or `Sign in`.
+Split on `md+`: field photograph left, form right. Mobile is form-only so the first field stays above the fold.
+
+Header: 64px. Wordmark left. The other action on the right (`Register` on `/login`, `Sign in` on `/register`). Same CTA labels as the landing.
+
+Form column `max-w-md`. Title: `Register` or `Sign in`. One line of supporting copy. No card wrapper.
 
 Fields, label above input, helper under, error under with `role="alert"`:
 
-**Register:** Name, Email, Password, Phone (optional), Location (optional).  
-**Login:** Email, Password.
+**Register:** Name, Email, Password, Phone (optional) and Location (optional) in one row on `sm+`.  
+**Login:** Email, Password. Password fields have a show/hide control.
 
 Primary button full width: `Create account` / `Sign in`. Footer link to the other screen. No social OAuth this build.
 
 Password: min 8, shown as validation error under the field, not a toast.
+
+Login may include a quiet demo-account well under the form. Do not put demo passwords in the header.
 
 ### 8.3 Dashboard (`/dashboard`)
 

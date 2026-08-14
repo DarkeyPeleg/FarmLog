@@ -18,8 +18,6 @@ import {
   toNumber,
 } from "@/lib/utils";
 import { activityLabel, unitLabels } from "@/lib/validations";
-import { getPlotForecast } from "@/lib/weather";
-import { WeatherForecast } from "@/components/weather-forecast";
 
 export const metadata: Metadata = { title: "Plot" };
 
@@ -38,10 +36,6 @@ export default async function PlotDetailPage({
   const { plot, activities, harvests, metrics } = bundle;
   const profitTone =
     metrics.grossProfit > 0 ? "profit" : metrics.grossProfit < 0 ? "loss" : "default";
-  const forecast = await getPlotForecast(
-    toNumber(plot.latitude),
-    toNumber(plot.longitude),
-  );
 
   return (
     <div className="flex flex-col gap-8">
@@ -81,8 +75,6 @@ export default async function PlotDetailPage({
         />
         <KpiStat label="Margin" value={formatPct(metrics.profitMarginPct)} />
       </section>
-
-      <WeatherForecast days={forecast} />
 
       <div className="grid gap-8 lg:grid-cols-2">
         <section>

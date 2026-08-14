@@ -194,3 +194,19 @@ export async function getAdminCounts() {
     harvests: harvestRow?.count ?? 0,
   };
 }
+
+export async function getCurrentUser(userId: string) {
+  const [user] = await db
+    .select({
+      id: users.id,
+      name: users.name,
+      email: users.email,
+      phone: users.phone,
+      location: users.location,
+      role: users.role,
+    })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  return user ?? null;
+}

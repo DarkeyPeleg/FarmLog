@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/session";
-import { Brand } from "@/components/brand";
+import { AuthShell } from "@/components/auth-shell";
 import { LoginForm } from "@/components/login-form";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { getSession } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -15,32 +13,37 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md">
-        <div className="mb-6 flex justify-center">
-          <Brand />
-        </div>
-        <Card>
-          <CardHeader>
-            <h1 className="text-[22px] font-semibold">Sign in</h1>
-          </CardHeader>
-          <CardContent>
-            <LoginForm />
-            <p className="mt-4 text-sm text-muted-foreground">
-              Demo farmer: ama@farmlog.test / FarmLog2026!
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Demo admin: admin@farmlog.test / Admin2026!
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground">
-              No account?{" "}
-              <Link href="/register" className="font-medium text-primary">
-                Register
-              </Link>
-            </p>
-          </CardContent>
-        </Card>
+    <AuthShell
+      title="Sign in"
+      description="Log costs and harvests. See unit cost, revenue, and margin in GHS."
+      switchHref="/register"
+      switchLabel="Register"
+      switchPrompt="No account?"
+    >
+      <LoginForm />
+      <div className="mt-6 rounded-md bg-secondary p-4 text-sm">
+        <p className="font-medium">Demo accounts</p>
+        <dl className="mt-3 space-y-3">
+          <div>
+            <dt className="text-[12px] text-muted-foreground">Farmer</dt>
+            <dd className="font-mono text-[13px] tabular-nums">
+              ama@farmlog.test
+            </dd>
+            <dd className="font-mono text-[13px] tabular-nums text-muted-foreground">
+              FarmLog2026!
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[12px] text-muted-foreground">Admin</dt>
+            <dd className="font-mono text-[13px] tabular-nums">
+              admin@farmlog.test
+            </dd>
+            <dd className="font-mono text-[13px] tabular-nums text-muted-foreground">
+              Admin2026!
+            </dd>
+          </div>
+        </dl>
       </div>
-    </div>
+    </AuthShell>
   );
 }

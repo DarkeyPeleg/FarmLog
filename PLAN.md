@@ -97,7 +97,7 @@ Rules:
 - Money in GHS. Harvests store their own unit (`bags`, `kg`, or `crates`). Plot keeps a default unit.
 - `activity_type`: seed_planting, fertilizer, pesticide_fungicide, weeding, irrigation, labour, transport.
 - Plot `status`: active | harvested | archived.
-- Each plot stores GPS latitude and longitude for the 7-day Open-Meteo forecast.
+- Each plot stores GPS latitude and longitude.
 
 ---
 
@@ -123,7 +123,7 @@ Dashboard also rolls up by crop. Metrics are computed on live rows (no cache). T
 2. Register / Login / Logout
 3. Dashboard: KPIs, monthly spend vs revenue, cost donut, unit-cost bars, plot cards
 4. Plot CRUD (including GPS)
-5. Plot detail: activities, harvests, computed panel, 7-day weather
+5. Plot detail: activities, harvests, computed panel
 6. Log activity (FR-2.2 categories)
 7. Log harvest (quantity, unit, selling price)
 8. Admin counts (seeded admin)

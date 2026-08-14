@@ -73,6 +73,12 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required."),
 });
 
+export const profileSchema = z.object({
+  name: z.string().trim().min(2, "Name must be at least 2 characters."),
+  phone: z.string().trim().optional(),
+  location: z.string().trim().optional(),
+});
+
 export const plotSchema = z.object({
   plotName: z.string().trim().min(2, "Plot name must be at least 2 characters."),
   cropType: z.string().trim().min(2, "Crop type is required."),
@@ -109,6 +115,7 @@ export const harvestSchema = z.object({
 
 export type ActionState = {
   error?: string;
+  success?: string;
   fieldErrors?: Record<string, string[] | undefined>;
 };
 

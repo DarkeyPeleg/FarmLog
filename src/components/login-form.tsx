@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { loginAction } from "@/actions/auth";
 import { Field, fieldInvalid } from "@/components/form-field";
+import { PasswordInput } from "@/components/password-input";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,15 +21,16 @@ export function LoginForm() {
           name="email"
           type="email"
           autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
           required
           {...fieldInvalid("email", errors.email?.[0])}
         />
       </Field>
       <Field id="password" label="Password" error={errors.password?.[0]}>
-        <Input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="current-password"
           required
           {...fieldInvalid("password", errors.password?.[0])}

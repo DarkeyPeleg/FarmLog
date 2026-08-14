@@ -1,4 +1,5 @@
 import { AppSidebar } from "@/components/app-sidebar";
+import { getCurrentUser } from "@/lib/queries";
 import { requireUser } from "@/lib/session";
 
 export default async function AuthedLayout({
@@ -7,13 +8,14 @@ export default async function AuthedLayout({
   children: React.ReactNode;
 }) {
   const session = await requireUser();
+  const profile = await getCurrentUser(session.user.id);
 
   return (
     <div className="min-h-dvh bg-background md:flex">
       <AppSidebar
         user={{
-          name: session.user.name,
-          location: session.user.location,
+          name: profile?.name ?? session.user.name,
+          location: profile?.location ?? session.user.location,
           role: session.user.role,
         }}
       />
