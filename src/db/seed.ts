@@ -1,5 +1,5 @@
 import { config } from "dotenv";
-import { hash } from "bcrypt";
+import { hashPassword } from "../lib/password";
 import { eq } from "drizzle-orm";
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
@@ -27,8 +27,8 @@ async function seed() {
   }
 
   const db = drizzle(neon(url), { schema });
-  const farmerHash = await hash("FarmLog2026!", 12);
-  const adminHash = await hash("Admin2026!", 12);
+  const farmerHash = await hashPassword("FarmLog2026!");
+  const adminHash = await hashPassword("Admin2026!");
 
   await withRetry(() =>
     db.delete(schema.users).where(eq(schema.users.email, "ama@farmlog.test")),
@@ -65,6 +65,8 @@ async function seed() {
       cropType: "maize",
       acreage: "2.40",
       plantingDate: "2026-04-12",
+      latitude: "9.432100",
+      longitude: "-0.849200",
       unitOfMeasure: "bags",
       status: "active",
     })
@@ -78,6 +80,8 @@ async function seed() {
       cropType: "cassava",
       acreage: "1.00",
       plantingDate: "2026-05-01",
+      latitude: "9.398400",
+      longitude: "-0.835100",
       unitOfMeasure: "kg",
       status: "active",
     })
@@ -86,7 +90,7 @@ async function seed() {
   await db.insert(schema.farmActivities).values([
     {
       plotId: maize.id,
-      activityType: "seed",
+      activityType: "seed_planting",
       description: "Maize seed for 2.4 acres",
       costGhs: "400.00",
       activityDate: "2026-04-12",
@@ -112,14 +116,38 @@ async function seed() {
       costGhs: "150.00",
       activityDate: "2026-05-02",
     },
+    {
+      plotId: cassava.id,
+      activityType: "fertilizer",
+      description: "Cassava fertilizer",
+      costGhs: "200.00",
+      activityDate: "2026-06-10",
+    },
+    {
+      plotId: cassava.id,
+      activityType: "pesticide_fungicide",
+      description: "Fungicide spray",
+      costGhs: "100.00",
+      activityDate: "2026-07-04",
+    },
   ]);
 
-  await db.insert(schema.harvestLogs).values({
-    plotId: maize.id,
-    quantity: "40.00",
-    marketPricePerUnit: "80.00",
-    harvestDate: "2026-08-01",
-  });
+  await db.insert(schema.harvestLogs).values([
+    {
+      plotId: maize.id,
+      quantity: "40.00",
+      unitOfMeasure: "bags",
+      marketPricePerUnit: "80.00",
+      harvestDate: "2026-08-01",
+    },
+    {
+      plotId: cassava.id,
+      quantity: "80.00",
+      unitOfMeasure: "kg",
+      marketPricePerUnit: "5.00",
+      harvestDate: "2026-08-10",
+    },
+  ]);
 
   console.log("Seeded Ama Mensah (ama@farmlog.test) and admin@farmlog.test");
 }

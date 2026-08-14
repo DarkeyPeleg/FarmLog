@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import { todayIso } from "@/lib/utils";
-import { activityTypeLabels } from "@/lib/validations";
+import { activityTypes, activityTypeLabels } from "@/lib/validations";
 
 export function ActivityForm({ plotId }: { plotId: string }) {
   const [state, action, pending] = useActionState(
@@ -29,12 +29,12 @@ export function ActivityForm({ plotId }: { plotId: string }) {
         <NativeSelect
           id="activityType"
           name="activityType"
-          defaultValue="seed"
+          defaultValue="seed_planting"
           {...fieldInvalid("activityType", errors.activityType?.[0])}
         >
-          {Object.entries(activityTypeLabels).map(([value, label]) => (
+          {activityTypes.map((value) => (
             <option key={value} value={value}>
-              {label}
+              {activityTypeLabels[value]}
             </option>
           ))}
         </NativeSelect>

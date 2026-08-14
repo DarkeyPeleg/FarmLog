@@ -22,6 +22,8 @@ export async function createPlotAction(
     plotName: formData.get("plotName"),
     cropType: formData.get("cropType"),
     acreage: formData.get("acreage"),
+    latitude: formData.get("latitude"),
+    longitude: formData.get("longitude"),
     plantingDate: formData.get("plantingDate"),
     unitOfMeasure: formData.get("unitOfMeasure"),
   });
@@ -37,6 +39,8 @@ export async function createPlotAction(
       plotName: parsed.data.plotName,
       cropType: parsed.data.cropType,
       acreage: parsed.data.acreage.toFixed(2),
+      latitude: parsed.data.latitude.toFixed(6),
+      longitude: parsed.data.longitude.toFixed(6),
       plantingDate: parsed.data.plantingDate,
       unitOfMeasure: parsed.data.unitOfMeasure,
       status: "active",
@@ -63,6 +67,8 @@ export async function updatePlotAction(
     plotName: formData.get("plotName"),
     cropType: formData.get("cropType"),
     acreage: formData.get("acreage"),
+    latitude: formData.get("latitude"),
+    longitude: formData.get("longitude"),
     plantingDate: formData.get("plantingDate"),
     unitOfMeasure: formData.get("unitOfMeasure"),
     status: formData.get("status"),
@@ -72,24 +78,16 @@ export async function updatePlotAction(
     return flattenError(parsed.error);
   }
 
-  const [harvest] = await db
-    .select({ id: harvestLogs.id })
-    .from(harvestLogs)
-    .where(eq(harvestLogs.plotId, plotId))
-    .limit(1);
-
-  const unitOfMeasure = harvest
-    ? existing.unitOfMeasure
-    : parsed.data.unitOfMeasure;
-
   await db
     .update(plots)
     .set({
       plotName: parsed.data.plotName,
       cropType: parsed.data.cropType,
       acreage: parsed.data.acreage.toFixed(2),
+      latitude: parsed.data.latitude.toFixed(6),
+      longitude: parsed.data.longitude.toFixed(6),
       plantingDate: parsed.data.plantingDate,
-      unitOfMeasure,
+      unitOfMeasure: parsed.data.unitOfMeasure,
       status: parsed.data.status ?? existing.status,
     })
     .where(and(eq(plots.id, plotId), eq(plots.userId, session.user.id)));

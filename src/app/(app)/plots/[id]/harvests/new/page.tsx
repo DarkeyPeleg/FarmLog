@@ -22,9 +22,9 @@ export default async function NewHarvestPage({
     <div className="flex flex-col gap-6">
       <h1 className="text-[22px] font-semibold md:text-2xl">Log harvest</h1>
       <p className="text-sm text-muted-foreground">
-        {plot.plotName} · {plot.unitOfMeasure}
+        {plot.plotName}
       </p>
-      <HarvestForm plotId={plot.id} unit={plot.unitOfMeasure} />
+      <HarvestForm plotId={plot.id} defaultUnit={plot.unitOfMeasure} />
     </div>
   );
 }

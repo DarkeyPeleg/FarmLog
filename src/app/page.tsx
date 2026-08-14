@@ -81,10 +81,10 @@ export default async function HomePage() {
             </div>
           </article>
           <article className="rounded-md bg-secondary p-6">
-            <h2 className="text-lg font-semibold">Record harvest in bags or kg.</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Each plot keeps one unit. Harvests must use that unit.
-            </p>
+              <h2 className="text-lg font-semibold">Record harvest in bags, kilograms, or crates.</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Each harvest stores quantity, unit, and selling price per unit.
+              </p>
           </article>
           <article className="rounded-md border border-border bg-card p-6">
             <p className="text-[12px] text-muted-foreground">Sample maize plot</p>

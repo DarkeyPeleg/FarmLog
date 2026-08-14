@@ -42,7 +42,7 @@ A farmer records plot expenses and harvests, then sees cost per unit, revenue, a
 
 Roles: Farmer (own plots only) + one seeded Admin (counts). No buyer role.
 
-Skip for this build: Redis, workers, PWA/offline, live market APIs, weather API, exam PDFs.
+Skip for this build: Redis, workers, PWA/offline, live market APIs, exam PDFs.
 
 ---
 
@@ -69,6 +69,8 @@ erDiagram
     string crop_type
     numeric acreage
     date planting_date
+    numeric latitude
+    numeric longitude
     enum unit_of_measure
     enum status
   }
@@ -84,6 +86,7 @@ erDiagram
     uuid id PK
     uuid plot_id FK
     numeric quantity
+    enum unit_of_measure
     numeric market_price_per_unit
     date harvest_date
   }
@@ -91,9 +94,10 @@ erDiagram
 
 Rules:
 
-- Money in GHS. Each plot has one unit (`bags` or `kg`). Harvests must use that unit.
-- `activity_type`: seed, fertilizer, pesticide, labour, weeding, irrigation, transport, other.
+- Money in GHS. Harvests store their own unit (`bags`, `kg`, or `crates`). Plot keeps a default unit.
+- `activity_type`: seed_planting, fertilizer, pesticide_fungicide, weeding, irrigation, labour, transport.
 - Plot `status`: active | harvested | archived.
+- Each plot stores GPS latitude and longitude for the 7-day Open-Meteo forecast.
 
 ---
 
@@ -117,16 +121,16 @@ Dashboard also rolls up by crop. Metrics are computed on live rows (no cache). T
 
 1. Short landing with Sign in / Register
 2. Register / Login / Logout
-3. Dashboard: total cost, revenue, profit, margin + plot cards
-4. Plot CRUD
-5. Plot detail: activities, harvests, computed panel
-6. Log activity
-7. Log harvest (manual market price)
+3. Dashboard: KPIs, monthly spend vs revenue, cost donut, unit-cost bars, plot cards
+4. Plot CRUD (including GPS)
+5. Plot detail: activities, harvests, computed panel, 7-day weather
+6. Log activity (FR-2.2 categories)
+7. Log harvest (quantity, unit, selling price)
 8. Admin counts (seeded admin)
 
 Empty, loading, and validation-error states on forms.
 
-**Out of this build:** weather strip, CSV export, charts, exam documentation.
+**Out of this build:** CSV export, exam documentation.
 
 ---
 

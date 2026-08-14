@@ -1,9 +1,9 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { compare } from "bcrypt";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
+import { asCredentialString, verifyPassword } from "@/lib/password";
 import { loginSchema } from "@/lib/validations";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -31,7 +31,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       authorize: async (credentials) => {
-        const parsed = loginSchema.safeParse(credentials);
+        const parsed = loginSchema.safeParse({
+          email: asCredentialString(credentials?.email),
+          password: asCredentialString(credentials?.password),
+        });
         if (!parsed.success) {
           return null;
         }
@@ -46,7 +49,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           return null;
         }
 
-        const ok = await compare(parsed.data.password, user.passwordHash);
+        const ok = await verifyPassword(parsed.data.password, user.passwordHash);
         if (!ok) {
           return null;
         }

@@ -25,6 +25,7 @@ export async function createHarvestAction(
 
   const parsed = harvestSchema.safeParse({
     quantity: formData.get("quantity"),
+    unitOfMeasure: formData.get("unitOfMeasure"),
     marketPricePerUnit: formData.get("marketPricePerUnit"),
     harvestDate: formData.get("harvestDate"),
   });
@@ -36,6 +37,7 @@ export async function createHarvestAction(
   await db.insert(harvestLogs).values({
     plotId,
     quantity: parsed.data.quantity.toFixed(2),
+    unitOfMeasure: parsed.data.unitOfMeasure,
     marketPricePerUnit: parsed.data.marketPricePerUnit.toFixed(2),
     harvestDate: parsed.data.harvestDate,
   });

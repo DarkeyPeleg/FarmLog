@@ -15,11 +15,17 @@ export const plotStatusEnum = pgEnum("plot_status", [
   "harvested",
   "archived",
 ]);
-export const unitOfMeasureEnum = pgEnum("unit_of_measure", ["bags", "kg"]);
+export const unitOfMeasureEnum = pgEnum("unit_of_measure", [
+  "bags",
+  "kg",
+  "crates",
+]);
 export const activityTypeEnum = pgEnum("activity_type", [
   "seed",
+  "seed_planting",
   "fertilizer",
   "pesticide",
+  "pesticide_fungicide",
   "labour",
   "weeding",
   "irrigation",
@@ -48,6 +54,8 @@ export const plots = pgTable("plots", {
   plotName: text("plot_name").notNull(),
   cropType: text("crop_type").notNull(),
   acreage: numeric("acreage", { precision: 10, scale: 2 }).notNull(),
+  latitude: numeric("latitude", { precision: 9, scale: 6 }).notNull(),
+  longitude: numeric("longitude", { precision: 9, scale: 6 }).notNull(),
   plantingDate: date("planting_date").notNull(),
   unitOfMeasure: unitOfMeasureEnum("unit_of_measure").notNull(),
   status: plotStatusEnum("status").notNull().default("active"),
@@ -76,6 +84,7 @@ export const harvestLogs = pgTable("harvest_logs", {
     .notNull()
     .references(() => plots.id, { onDelete: "cascade" }),
   quantity: numeric("quantity", { precision: 12, scale: 2 }).notNull(),
+  unitOfMeasure: unitOfMeasureEnum("unit_of_measure").notNull(),
   marketPricePerUnit: numeric("market_price_per_unit", {
     precision: 12,
     scale: 2,

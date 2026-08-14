@@ -1,4 +1,4 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   farmActivities,
@@ -9,17 +9,30 @@ import {
   type HarvestLog,
   type Plot,
 } from "@/db/schema";
-import { computeProfit, rollupByCrop } from "@/lib/profit-engine";
+import {
+  computeProfit,
+  costBreakdownByCategory,
+  monthlySpendVsRevenue,
+  rollupByCrop,
+  unitCostByPlotAndSeason,
+} from "@/lib/profit-engine";
 import { toNumber } from "@/lib/utils";
+import { activityLabel } from "@/lib/validations";
 
 function asEnginePlot(plot: Plot, activities: FarmActivity[], harvests: HarvestLog[]) {
   return {
     cropType: plot.cropType,
     acreage: toNumber(plot.acreage),
-    activities: activities.map((row) => ({ costGhs: toNumber(row.costGhs) })),
+    activities: activities.map((row) => ({
+      costGhs: toNumber(row.costGhs),
+      activityType: row.activityType,
+      activityDate: row.activityDate,
+    })),
     harvests: harvests.map((row) => ({
       quantity: toNumber(row.quantity),
       marketPricePerUnit: toNumber(row.marketPricePerUnit),
+      harvestDate: row.harvestDate,
+      unitOfMeasure: row.unitOfMeasure,
     })),
   };
 }
@@ -67,20 +80,45 @@ export async function getFarmerDashboard(userId: string) {
     .where(eq(plots.userId, userId))
     .orderBy(desc(plots.createdAt));
 
-  const bundles = await Promise.all(
-    farmerPlots.map(async (plot) => {
-      const [activities, harvests] = await Promise.all([
-        db.select().from(farmActivities).where(eq(farmActivities.plotId, plot.id)),
-        db.select().from(harvestLogs).where(eq(harvestLogs.plotId, plot.id)),
-      ]);
-      return {
-        plot,
-        activities,
-        harvests,
-        metrics: computeProfit(asEnginePlot(plot, activities, harvests)),
-      };
-    }),
-  );
+  if (farmerPlots.length === 0) {
+    const empty = computeProfit({ acreage: 0, activities: [], harvests: [] });
+    return {
+      bundles: [],
+      totals: empty,
+      byCrop: [],
+      charts: { monthly: [], breakdown: [], unitCosts: [] },
+    };
+  }
+
+  const plotIds = farmerPlots.map((plot) => plot.id);
+  const [activities, harvests] = await Promise.all([
+    db.select().from(farmActivities).where(inArray(farmActivities.plotId, plotIds)),
+    db.select().from(harvestLogs).where(inArray(harvestLogs.plotId, plotIds)),
+  ]);
+
+  const activitiesByPlot = new Map<string, FarmActivity[]>();
+  const harvestsByPlot = new Map<string, HarvestLog[]>();
+  for (const row of activities) {
+    const list = activitiesByPlot.get(row.plotId) ?? [];
+    list.push(row);
+    activitiesByPlot.set(row.plotId, list);
+  }
+  for (const row of harvests) {
+    const list = harvestsByPlot.get(row.plotId) ?? [];
+    list.push(row);
+    harvestsByPlot.set(row.plotId, list);
+  }
+
+  const bundles = farmerPlots.map((plot) => {
+    const plotActivities = activitiesByPlot.get(plot.id) ?? [];
+    const plotHarvests = harvestsByPlot.get(plot.id) ?? [];
+    return {
+      plot,
+      activities: plotActivities,
+      harvests: plotHarvests,
+      metrics: computeProfit(asEnginePlot(plot, plotActivities, plotHarvests)),
+    };
+  });
 
   const totals = computeProfit({
     acreage: bundles.reduce((sum, row) => sum + toNumber(row.plot.acreage), 0),
@@ -99,7 +137,43 @@ export async function getFarmerDashboard(userId: string) {
     bundles.map((row) => asEnginePlot(row.plot, row.activities, row.harvests)),
   );
 
-  return { bundles, totals, byCrop };
+  const charts = {
+    monthly: monthlySpendVsRevenue({
+      activities: activities.map((row) => ({
+        costGhs: toNumber(row.costGhs),
+        activityDate: row.activityDate,
+      })),
+      harvests: harvests.map((row) => ({
+        quantity: toNumber(row.quantity),
+        marketPricePerUnit: toNumber(row.marketPricePerUnit),
+        harvestDate: row.harvestDate,
+      })),
+    }),
+    breakdown: costBreakdownByCategory(
+      activities.map((row) => ({
+        costGhs: toNumber(row.costGhs),
+        activityType: row.activityType,
+      })),
+    ).map((row) => ({ ...row, label: activityLabel(row.type) })),
+    unitCosts: unitCostByPlotAndSeason(
+      farmerPlots.map((plot) => ({
+        plotName: plot.plotName,
+        cropType: plot.cropType,
+        plantingDate: plot.plantingDate,
+        acreage: toNumber(plot.acreage),
+        activities: (activitiesByPlot.get(plot.id) ?? []).map((row) => ({
+          costGhs: toNumber(row.costGhs),
+        })),
+        harvests: (harvestsByPlot.get(plot.id) ?? []).map((row) => ({
+          quantity: toNumber(row.quantity),
+          marketPricePerUnit: toNumber(row.marketPricePerUnit),
+          unitOfMeasure: row.unitOfMeasure,
+        })),
+      })),
+    ),
+  };
+
+  return { bundles, totals, byCrop, charts };
 }
 
 export async function getAdminCounts() {

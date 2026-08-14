@@ -17,7 +17,9 @@ import {
   formatSignedGhs,
   toNumber,
 } from "@/lib/utils";
-import { activityTypeLabels } from "@/lib/validations";
+import { activityLabel, unitLabels } from "@/lib/validations";
+import { getPlotForecast } from "@/lib/weather";
+import { WeatherForecast } from "@/components/weather-forecast";
 
 export const metadata: Metadata = { title: "Plot" };
 
@@ -36,6 +38,10 @@ export default async function PlotDetailPage({
   const { plot, activities, harvests, metrics } = bundle;
   const profitTone =
     metrics.grossProfit > 0 ? "profit" : metrics.grossProfit < 0 ? "loss" : "default";
+  const forecast = await getPlotForecast(
+    toNumber(plot.latitude),
+    toNumber(plot.longitude),
+  );
 
   return (
     <div className="flex flex-col gap-8">
@@ -49,7 +55,8 @@ export default async function PlotDetailPage({
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
             {plot.cropType} · {formatAcres(toNumber(plot.acreage))} · planted{" "}
-            {formatDate(plot.plantingDate)}
+            {formatDate(plot.plantingDate)} · {toNumber(plot.latitude).toFixed(4)},{" "}
+            {toNumber(plot.longitude).toFixed(4)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -63,7 +70,7 @@ export default async function PlotDetailPage({
         </div>
       </div>
 
-      <section className="grid grid-cols-2 gap-3 lg:sticky lg:top-20 lg:grid-cols-5">
+      <section className="grid grid-cols-2 gap-3 lg:sticky lg:top-6 lg:grid-cols-5">
         <KpiStat label="Unit cost" value={formatGhs(metrics.unitCost)} />
         <KpiStat label="Cost per acre" value={formatGhs(metrics.costPerAcre)} />
         <KpiStat label="Revenue" value={formatGhs(metrics.totalRevenue)} />
@@ -74,6 +81,8 @@ export default async function PlotDetailPage({
         />
         <KpiStat label="Margin" value={formatPct(metrics.profitMarginPct)} />
       </section>
+
+      <WeatherForecast days={forecast} />
 
       <div className="grid gap-8 lg:grid-cols-2">
         <section>
@@ -97,7 +106,7 @@ export default async function PlotDetailPage({
                 >
                   <div>
                     <p className="font-medium">
-                      {activityTypeLabels[row.activityType]}
+                      {activityLabel(row.activityType)}
                     </p>
                     <p className="text-sm text-muted-foreground">
                       {formatDate(row.activityDate)} · {row.description}
@@ -111,7 +120,7 @@ export default async function PlotDetailPage({
                       plotId={plot.id}
                       rowId={row.id}
                       kind="activity"
-                      label={activityTypeLabels[row.activityType]}
+                      label={activityLabel(row.activityType)}
                     />
                   </div>
                 </li>
@@ -141,7 +150,8 @@ export default async function PlotDetailPage({
                 >
                   <div>
                     <p className="font-medium">
-                      {toNumber(row.quantity)} {plot.unitOfMeasure}
+                      {toNumber(row.quantity)}{" "}
+                      {unitLabels[row.unitOfMeasure] ?? row.unitOfMeasure}
                     </p>
                     <p className="text-sm text-muted-foreground">
                       {formatDate(row.harvestDate)} ·{" "}

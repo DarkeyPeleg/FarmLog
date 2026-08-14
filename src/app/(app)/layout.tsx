@@ -1,4 +1,4 @@
-import { AppHeader } from "@/components/app-header";
+import { AppSidebar } from "@/components/app-sidebar";
 import { requireUser } from "@/lib/session";
 
 export default async function AuthedLayout({
@@ -9,16 +9,18 @@ export default async function AuthedLayout({
   const session = await requireUser();
 
   return (
-    <div className="min-h-[100dvh] bg-background">
-      <AppHeader
+    <div className="min-h-dvh bg-background md:flex">
+      <AppSidebar
         user={{
           name: session.user.name,
           location: session.user.location,
           role: session.user.role,
         }}
       />
-      <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
-        {children}
+      <div className="min-w-0 flex-1">
+        <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
+          {children}
+        </div>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { createPlotAction, updatePlotAction } from "@/actions/plots";
 import { Field, fieldInvalid } from "@/components/form-field";
 import { Alert } from "@/components/ui/alert";
@@ -8,20 +8,34 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import type { Plot } from "@/db/schema";
-import { plotStatusLabels } from "@/lib/validations";
+import { plotStatusLabels, units, unitLabels } from "@/lib/validations";
 
-export function PlotForm({
-  plot,
-  unitLocked,
-}: {
-  plot?: Plot;
-  unitLocked?: boolean;
-}) {
+export function PlotForm({ plot }: { plot?: Plot }) {
   const action = plot
     ? updatePlotAction.bind(null, plot.id)
     : createPlotAction;
   const [state, formAction, pending] = useActionState(action, undefined);
   const errors = state?.fieldErrors ?? {};
+  const [latitude, setLatitude] = useState(plot?.latitude ?? "");
+  const [longitude, setLongitude] = useState(plot?.longitude ?? "");
+  const [geoError, setGeoError] = useState<string | null>(null);
+
+  function useMyLocation() {
+    if (!navigator.geolocation) {
+      setGeoError("This browser cannot read GPS.");
+      return;
+    }
+    setGeoError(null);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLatitude(position.coords.latitude.toFixed(6));
+        setLongitude(position.coords.longitude.toFixed(6));
+      },
+      () => {
+        setGeoError("Could not read GPS. Enter coordinates by hand.");
+      },
+    );
+  }
 
   return (
     <form action={formAction} className="flex max-w-lg flex-col gap-4">
@@ -57,6 +71,50 @@ export function PlotForm({
           {...fieldInvalid("acreage", errors.acreage?.[0])}
         />
       </Field>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Field
+          id="latitude"
+          label="Latitude"
+          error={errors.latitude?.[0]}
+        >
+          <Input
+            id="latitude"
+            name="latitude"
+            type="number"
+            inputMode="decimal"
+            step="0.000001"
+            min="-90"
+            max="90"
+            value={latitude}
+            onChange={(event) => setLatitude(event.target.value)}
+            required
+            {...fieldInvalid("latitude", errors.latitude?.[0])}
+          />
+        </Field>
+        <Field
+          id="longitude"
+          label="Longitude"
+          error={errors.longitude?.[0]}
+        >
+          <Input
+            id="longitude"
+            name="longitude"
+            type="number"
+            inputMode="decimal"
+            step="0.000001"
+            min="-180"
+            max="180"
+            value={longitude}
+            onChange={(event) => setLongitude(event.target.value)}
+            required
+            {...fieldInvalid("longitude", errors.longitude?.[0])}
+          />
+        </Field>
+      </div>
+      {geoError ? <Alert variant="destructive">{geoError}</Alert> : null}
+      <Button type="button" variant="outline" onClick={useMyLocation}>
+        Use my location
+      </Button>
       <Field
         id="plantingDate"
         label="Planting date"
@@ -73,27 +131,22 @@ export function PlotForm({
       </Field>
       <Field
         id="unitOfMeasure"
-        label="Unit"
-        hint={
-          unitLocked
-            ? "Unit is locked because this plot already has harvests."
-            : "Harvests on this plot must use this unit."
-        }
+        label="Default harvest unit"
+        hint="Used when you log a harvest. Each harvest can still pick bags, kilograms, or crates."
         error={errors.unitOfMeasure?.[0]}
       >
         <NativeSelect
           id="unitOfMeasure"
           name="unitOfMeasure"
           defaultValue={plot?.unitOfMeasure ?? "bags"}
-          disabled={unitLocked}
           {...fieldInvalid("unitOfMeasure", errors.unitOfMeasure?.[0])}
         >
-          <option value="bags">bags</option>
-          <option value="kg">kg</option>
+          {units.map((unit) => (
+            <option key={unit} value={unit}>
+              {unitLabels[unit]}
+            </option>
+          ))}
         </NativeSelect>
-        {unitLocked ? (
-          <input type="hidden" name="unitOfMeasure" value={plot?.unitOfMeasure} />
-        ) : null}
       </Field>
       {plot ? (
         <Field id="status" label="Status" error={errors.status?.[0]}>

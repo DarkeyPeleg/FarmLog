@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AnalyticsCharts } from "@/components/analytics-charts";
 import { EmptyState } from "@/components/empty-state";
 import { KpiStat } from "@/components/kpi-stat";
 import { PlotCard } from "@/components/plot-card";
@@ -12,7 +13,9 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const session = await requireFarmer();
-  const { bundles, totals, byCrop } = await getFarmerDashboard(session.user.id);
+  const { bundles, totals, byCrop, charts } = await getFarmerDashboard(
+    session.user.id,
+  );
   const profitTone =
     totals.grossProfit > 0 ? "profit" : totals.grossProfit < 0 ? "loss" : "default";
 
@@ -34,6 +37,11 @@ export default async function DashboardPage() {
         />
         <KpiStat label="Margin" value={formatPct(totals.profitMarginPct)} />
       </section>
+      <AnalyticsCharts
+        monthly={charts.monthly}
+        breakdown={charts.breakdown}
+        unitCosts={charts.unitCosts}
+      />
       {byCrop.length > 1 ? (
         <section>
           <h2 className="text-lg font-semibold">By crop</h2>

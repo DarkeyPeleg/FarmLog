@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
@@ -34,6 +35,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-[100dvh] bg-background font-sans text-foreground">
+        <Script id="farmlog-perf-measure-guard" strategy="beforeInteractive">
+          {`(function(){var measure=performance.measure.bind(performance);performance.measure=function(){try{return measure.apply(performance,arguments);}catch(e){}};})();`}
+        </Script>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

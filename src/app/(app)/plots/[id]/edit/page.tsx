@@ -28,7 +28,7 @@ export default async function EditPlotPage({
           plotName={bundle.plot.plotName}
         />
       </div>
-      <PlotForm plot={bundle.plot} unitLocked={bundle.harvests.length > 0} />
+      <PlotForm plot={bundle.plot} />
     </div>
   );
 }

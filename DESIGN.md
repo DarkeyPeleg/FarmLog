@@ -19,7 +19,7 @@ Overrides from the generic Organic-Biophilic / harvest-gold kit:
 - Not a wellness brand. No flowing SVG blobs, no mint wash, no 24px spa radii.
 - Not a code dashboard. No Fira Code headlines.
 - One brand accent: forest green. Harvest gold is **not** a second brand colour. It may appear only as a semantic warning (incomplete plot, missing harvest).
-- No charts in this build (`PLAN.md`). KPIs are large figures, not graphs.
+- Dashboard charts use forest, ink, and harvest-gold slices. Never the default shadcn violet palette.
 
 ---
 
@@ -40,7 +40,7 @@ Locale:
 
 ## 3. Colour
 
-Theme lock: **light by default**, dark tokens defined from day one, `prefers-color-scheme` respected, manual toggle in the app header. Landing and app share the same tokens. No section inverts the theme mid-page.
+Theme lock: **light by default**, dark tokens defined from day one, `prefers-color-scheme` respected, manual toggle in the app sidebar. Landing and app share the same tokens. No section inverts the theme mid-page.
 
 ### 3.1 Brand (one accent)
 
@@ -107,7 +107,7 @@ Customise `globals.css` after `npx shadcn@latest init -d --base radix`. Never sh
 | `--destructive` | loss |
 | `--radius` | `0.5rem` (8px) |
 
-Base colour at init: **olive** or **stone**, then override primary to forest. Do not leave the default chart palette; charts are out of scope.
+Base colour at init: **olive** or **stone**, then override primary to forest. Do not leave the default Recharts/shadcn violet palette.
 
 ---
 
@@ -166,7 +166,7 @@ Tinted to ink, never pure black. App cards: border, no drop shadow.
 | Layer | z |
 | --- | --- |
 | Base | 0 |
-| Sticky app header | 20 |
+| Sticky app sidebar / mobile bar | 20 |
 | Dropdown / popover | 30 |
 | Dialog / sheet | 40 |
 | Toast | 50 |
@@ -205,20 +205,20 @@ CTA intent lock:
 ### 7.2 App shell
 
 ```
-┌─────────────────────────────────────────┐
-│ FarmLog    Dashboard  Plots    [user]   │  64px header
-├─────────────────────────────────────────┤
-│ page title                         CTA  │
-│ content                                 │
-└─────────────────────────────────────────┘
+┌──────────┬──────────────────────────────┐
+│ FarmLog  │ page title              CTA  │
+│ Dashboard│ content                      │
+│ Plots    │                              │
+│ [user]   │                              │
+└──────────┴──────────────────────────────┘
 ```
 
-- Header: canvas-tinted, 1px bottom `line`, sticky.
-- Nav: Dashboard, Plots. Admin sees Stats as a third item.
-- User menu: name, location if set, Log out.
-- Mobile `< 768px`: header wordmark + hamburger. Sheet from the right with the same items. Primary page CTA stays on the page, not inside the sheet.
+- Desktop: 240px left sidebar, `surface` fill, 1px right `line`, sticky full height. Content stays `max-w-6xl`.
+- Nav: Dashboard, Plots. Admin sees Stats only.
+- User block at the bottom of the sidebar: name, location if set, theme toggle, Log out.
+- Mobile `< 768px`: 64px top bar with wordmark + hamburger. Sheet from the left with the same items. Primary page CTA stays on the page, not inside the sheet.
 
-Active nav: forest text + 2px forest underline. Not a filled pill.
+Active nav: forest text, `surface-muted` fill, 2px forest left edge. Not a rounded pill.
 
 ### 7.3 Footer
 

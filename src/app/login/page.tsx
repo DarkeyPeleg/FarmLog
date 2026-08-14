@@ -27,6 +27,12 @@ export default async function LoginPage() {
           <CardContent>
             <LoginForm />
             <p className="mt-4 text-sm text-muted-foreground">
+              Demo farmer: ama@farmlog.test / FarmLog2026!
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Demo admin: admin@farmlog.test / Admin2026!
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground">
               No account?{" "}
               <Link href="/register" className="font-medium text-primary">
                 Register

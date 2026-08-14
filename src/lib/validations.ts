@@ -1,30 +1,36 @@
 import { z } from "zod";
 
 export const activityTypes = [
-  "seed",
+  "seed_planting",
   "fertilizer",
-  "pesticide",
-  "labour",
+  "pesticide_fungicide",
   "weeding",
   "irrigation",
+  "labour",
   "transport",
-  "other",
 ] as const;
 
 export const plotStatuses = ["active", "harvested", "archived"] as const;
-export const units = ["bags", "kg"] as const;
+export const units = ["bags", "kg", "crates"] as const;
 
-export const activityTypeLabels: Record<(typeof activityTypes)[number], string> =
-  {
-    seed: "Seed",
-    fertilizer: "Fertiliser",
-    pesticide: "Pesticide",
-    labour: "Labour",
-    weeding: "Weeding",
-    irrigation: "Irrigation",
-    transport: "Transport",
-    other: "Other",
-  };
+export const activityTypeLabels: Record<string, string> = {
+  seed: "Seeds and planting",
+  seed_planting: "Seeds and planting",
+  fertilizer: "Fertilizer",
+  pesticide: "Pesticides and fungicides",
+  pesticide_fungicide: "Pesticides and fungicides",
+  labour: "Labor",
+  weeding: "Weeding",
+  irrigation: "Irrigation",
+  transport: "Transportation",
+  other: "Other",
+};
+
+export const unitLabels: Record<(typeof units)[number], string> = {
+  bags: "bags",
+  kg: "kilograms",
+  crates: "crates",
+};
 
 export const plotStatusLabels: Record<(typeof plotStatuses)[number], string> = {
   active: "Active",
@@ -43,6 +49,16 @@ const quantity = z.coerce
   .finite()
   .positive("Quantity must be greater than 0.")
   .multipleOf(0.01, "Use at most 2 decimal places.");
+
+const latitude = z.coerce
+  .number({ invalid_type_error: "Enter latitude." })
+  .min(-90, "Latitude must be between -90 and 90.")
+  .max(90, "Latitude must be between -90 and 90.");
+
+const longitude = z.coerce
+  .number({ invalid_type_error: "Enter longitude." })
+  .min(-180, "Longitude must be between -180 and 180.")
+  .max(180, "Longitude must be between -180 and 180.");
 
 export const registerSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters."),
@@ -64,9 +80,11 @@ export const plotSchema = z.object({
     .number({ invalid_type_error: "Enter acreage." })
     .positive("Acreage must be greater than 0.")
     .multipleOf(0.01, "Use at most 2 decimal places."),
+  latitude,
+  longitude,
   plantingDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a planting date."),
   unitOfMeasure: z.enum(units, {
-    errorMap: () => ({ message: "Choose bags or kg." }),
+    errorMap: () => ({ message: "Choose bags, kilograms, or crates." }),
   }),
   status: z.enum(plotStatuses).optional(),
 });
@@ -82,6 +100,9 @@ export const activitySchema = z.object({
 
 export const harvestSchema = z.object({
   quantity,
+  unitOfMeasure: z.enum(units, {
+    errorMap: () => ({ message: "Choose bags, kilograms, or crates." }),
+  }),
   marketPricePerUnit: money,
   harvestDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date."),
 });
@@ -96,4 +117,8 @@ export function flattenError(error: z.ZodError): ActionState {
     error: "Check the form and try again.",
     fieldErrors: error.flatten().fieldErrors,
   };
+}
+
+export function activityLabel(type: string): string {
+  return activityTypeLabels[type] ?? type;
 }
