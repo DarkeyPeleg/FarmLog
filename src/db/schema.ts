@@ -15,6 +15,7 @@ export const plotStatusEnum = pgEnum("plot_status", [
   "active",
   "harvested",
   "archived",
+  "inactive",
 ]);
 export const unitOfMeasureEnum = pgEnum("unit_of_measure", [
   "bags",

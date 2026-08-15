@@ -9,6 +9,7 @@ import {
   HarvestLedger,
 } from "@/components/plot-ledger";
 import { PlotMetricsPanel } from "@/components/plot-metrics-panel";
+import { PlotStatusButton } from "@/components/plot-status-button";
 import { StatusBadge } from "@/components/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { getPlotBundle } from "@/lib/queries";
@@ -69,6 +70,7 @@ export default async function PlotDetailPage({
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
+            <PlotStatusButton plotId={plot.id} status={plot.status} />
             <Link
               href={`/plots/${plot.id}/edit`}
               className={buttonVariants({ variant: "outline" })}

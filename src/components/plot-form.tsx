@@ -149,7 +149,12 @@ export function PlotForm({ plot }: { plot?: Plot }) {
         </NativeSelect>
       </Field>
       {plot ? (
-        <Field id="status" label="Status" error={errors.status?.[0]}>
+        <Field
+          id="status"
+          label="Status"
+          hint="Inactive means this plot is not in use right now."
+          error={errors.status?.[0]}
+        >
           <NativeSelect
             id="status"
             name="status"

@@ -32,7 +32,11 @@ export function PlotCard({
     <Link
       href={`/plots/${plot.id}`}
       aria-label={`${plot.plotName}, ${displayCrop(plot.cropType)}, ${plot.status}`}
-      className="block cursor-pointer rounded-md border border-border bg-card p-4 transition-colors duration-200 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className={cn(
+        "block cursor-pointer rounded-md border border-border bg-card p-4 transition-colors duration-200 hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        (plot.status === "inactive" || plot.status === "archived") &&
+          "opacity-70",
+      )}
     >
       <div className="flex items-start gap-3">
         <CropGlyph crop={plot.cropType} />

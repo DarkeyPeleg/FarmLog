@@ -10,6 +10,7 @@ import { requireFarmer } from "@/lib/session";
 import {
   flattenError,
   plotSchema,
+  plotStatuses,
   type ActionState,
 } from "@/lib/validations";
 
@@ -98,6 +99,29 @@ export async function updatePlotAction(
   revalidatePath("/plots");
   revalidatePath(`/plots/${plotId}`);
   redirect(`/plots/${plotId}`);
+}
+
+export async function setPlotStatusAction(
+  plotId: string,
+  status: (typeof plotStatuses)[number],
+): Promise<void> {
+  const session = await requireFarmer();
+  const existing = await getOwnedPlot(plotId, session.user.id);
+  if (!existing) {
+    return;
+  }
+  if (!plotStatuses.includes(status)) {
+    return;
+  }
+
+  await db
+    .update(plots)
+    .set({ status })
+    .where(and(eq(plots.id, plotId), eq(plots.userId, session.user.id)));
+
+  revalidatePath("/dashboard");
+  revalidatePath("/plots");
+  revalidatePath(`/plots/${plotId}`);
 }
 
 export async function deletePlotAction(plotId: string): Promise<ActionState | undefined> {

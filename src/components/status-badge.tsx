@@ -4,6 +4,10 @@ import { plotStatusLabels } from "@/lib/validations";
 
 export function StatusBadge({ status }: { status: PlotStatus }) {
   const variant =
-    status === "active" ? "forest" : status === "harvested" ? "muted" : "outline";
+    status === "active"
+      ? "forest"
+      : status === "harvested"
+        ? "muted"
+        : "outline";
   return <Badge variant={variant}>{plotStatusLabels[status]}</Badge>;
 }

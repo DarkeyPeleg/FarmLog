@@ -401,6 +401,7 @@ Labels: 1-3 words, never wrap at desktop. `cursor-pointer`. Contrast AA on fores
 | --- | --- |
 | active | forest text, `surface-muted` fill |
 | harvested | ink text, `surface-muted` fill |
+| inactive | ink-muted, no fill, line border |
 | archived | ink-muted, no fill, line border |
 
 ### Table / list

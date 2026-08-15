@@ -10,7 +10,7 @@ export const activityTypes = [
   "transport",
 ] as const;
 
-export const plotStatuses = ["active", "harvested", "archived"] as const;
+export const plotStatuses = ["active", "harvested", "inactive", "archived"] as const;
 export const units = ["bags", "kg", "crates"] as const;
 
 export const activityTypeLabels: Record<string, string> = {
@@ -35,6 +35,7 @@ export const unitLabels: Record<(typeof units)[number], string> = {
 export const plotStatusLabels: Record<(typeof plotStatuses)[number], string> = {
   active: "Active",
   harvested: "Harvested",
+  inactive: "Inactive",
   archived: "Archived",
 };
 

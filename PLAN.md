@@ -105,7 +105,7 @@ Rules:
 
 - Money in GHS. Harvests store their own unit (`bags`, `kg`, or `crates`). Plot keeps a default unit.
 - `activity_type`: seed_planting, fertilizer, pesticide_fungicide, weeding, irrigation, labour, transport.
-- Plot `status`: active | harvested | archived.
+- Plot `status`: active | harvested | inactive | archived.
 - Each plot stores GPS latitude and longitude.
 
 ---
