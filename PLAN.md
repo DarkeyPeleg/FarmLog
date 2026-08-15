@@ -51,6 +51,7 @@ Skip for this build: Redis, workers, PWA/offline, live market APIs, exam PDFs.
 ```mermaid
 erDiagram
   users ||--o{ plots : owns
+  users ||--o{ todos : schedules
   plots ||--o{ farm_activities : has
   plots ||--o{ harvest_logs : has
   users {
@@ -90,6 +91,14 @@ erDiagram
     numeric market_price_per_unit
     date harvest_date
   }
+  todos {
+    uuid id PK
+    uuid user_id FK
+    string title
+    string notes
+    date due_date
+    boolean done
+  }
 ```
 
 Rules:
@@ -123,6 +132,7 @@ Dashboard also rolls up by crop. Metrics are computed on live rows (no cache). T
 2. Register / Login / Logout
 3. Dashboard: KPIs and plot cards
 3b. Analytics: monthly spend vs revenue, cost donut, unit-cost bars, by-crop rollup
+3c. Calendar: month view with per-day to-do list
 4. Plot CRUD (including GPS)
 5. Plot detail: activities, harvests, computed panel
 6. Log activity (FR-2.2 categories)

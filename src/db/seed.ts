@@ -149,6 +149,29 @@ async function seed() {
     },
   ]);
 
+  await db.insert(schema.todos).values([
+    {
+      userId: farmer.id,
+      title: "Check maize stand after rain",
+      notes: "Walk the north field",
+      dueDate: "2026-08-14",
+      done: true,
+    },
+    {
+      userId: farmer.id,
+      title: "Buy fertilizer in Tamale",
+      notes: "NPK for the second dressing",
+      dueDate: "2026-08-15",
+      done: false,
+    },
+    {
+      userId: farmer.id,
+      title: "Weed cassava plot",
+      dueDate: "2026-08-18",
+      done: false,
+    },
+  ]);
+
   console.log("Seeded Ama Mensah (ama@farmlog.test) and admin@farmlog.test");
 }
 

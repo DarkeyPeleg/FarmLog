@@ -1,5 +1,6 @@
 import { relations } from "drizzle-orm";
 import {
+  boolean,
   date,
   numeric,
   pgEnum,
@@ -95,8 +96,23 @@ export const harvestLogs = pgTable("harvest_logs", {
     .defaultNow(),
 });
 
+export const todos = pgTable("todos", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  notes: text("notes"),
+  dueDate: date("due_date").notNull(),
+  done: boolean("done").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export const usersRelations = relations(users, ({ many }) => ({
   plots: many(plots),
+  todos: many(todos),
 }));
 
 export const plotsRelations = relations(plots, ({ one, many }) => ({
@@ -122,10 +138,18 @@ export const harvestLogsRelations = relations(harvestLogs, ({ one }) => ({
   }),
 }));
 
+export const todosRelations = relations(todos, ({ one }) => ({
+  owner: one(users, {
+    fields: [todos.userId],
+    references: [users.id],
+  }),
+}));
+
 export type User = typeof users.$inferSelect;
 export type Plot = typeof plots.$inferSelect;
 export type FarmActivity = typeof farmActivities.$inferSelect;
 export type HarvestLog = typeof harvestLogs.$inferSelect;
+export type Todo = typeof todos.$inferSelect;
 export type ActivityType = (typeof activityTypeEnum.enumValues)[number];
 export type PlotStatus = (typeof plotStatusEnum.enumValues)[number];
 export type UnitOfMeasure = (typeof unitOfMeasureEnum.enumValues)[number];

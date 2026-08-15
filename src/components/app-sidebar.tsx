@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  CalendarBlank,
   ChartBar,
   ChartLine,
   List,
@@ -36,6 +37,7 @@ function navItems(role: AppUser["role"]) {
     { href: "/dashboard", label: "Dashboard", icon: SquaresFour },
     { href: "/analytics", label: "Analytics", icon: ChartLine },
     { href: "/plots", label: "Plots", icon: MapTrifold },
+    { href: "/calendar", label: "Calendar", icon: CalendarBlank },
     { href: "/profile", label: "Profile", icon: UserCircle },
   ];
 }

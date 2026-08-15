@@ -1,9 +1,10 @@
-import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   farmActivities,
   harvestLogs,
   plots,
+  todos,
   users,
   type FarmActivity,
   type HarvestLog,
@@ -209,4 +210,31 @@ export async function getCurrentUser(userId: string) {
     .where(eq(users.id, userId))
     .limit(1);
   return user ?? null;
+}
+
+export async function getOwnedTodo(todoId: string, userId: string) {
+  const [todo] = await db
+    .select()
+    .from(todos)
+    .where(and(eq(todos.id, todoId), eq(todos.userId, userId)))
+    .limit(1);
+  return todo ?? null;
+}
+
+export async function getCalendarTodos(
+  userId: string,
+  startIso: string,
+  endIso: string,
+) {
+  return db
+    .select()
+    .from(todos)
+    .where(
+      and(
+        eq(todos.userId, userId),
+        gte(todos.dueDate, startIso),
+        lte(todos.dueDate, endIso),
+      ),
+    )
+    .orderBy(asc(todos.done), desc(todos.createdAt));
 }

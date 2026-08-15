@@ -210,12 +210,13 @@ CTA intent lock:
 │ Dashboard│ content                      │
 │ Analytics│                              │
 │ Plots    │                              │
+│ Calendar │                              │
 │ [user]   │                              │
 └──────────┴──────────────────────────────┘
 ```
 
 - Desktop: 240px left sidebar, `surface` fill, 1px right `line`, sticky full height. Content stays `max-w-6xl`.
-- Nav: Dashboard, Analytics, Plots, Profile. Admin sees Stats and Profile.
+- Nav: Dashboard, Analytics, Plots, Calendar, Profile. Admin sees Stats and Profile.
 - User block at the bottom of the sidebar: name, location if set, theme toggle, Log out.
 - Mobile `< 768px`: 64px top bar with wordmark + hamburger. Sheet from the left with the same items. Primary page CTA stays on the page, not inside the sheet.
 
@@ -316,6 +317,10 @@ Under KPIs: **Plots** heading + `New plot` primary button, then plot cards. Char
 ### 8.3b Analytics (`/analytics`)
 
 Page title `Analytics`. Monthly spend vs revenue, cost by activity, unit cost by plot and season. By-crop rollup when more than one crop exists.
+
+### 8.3c Calendar (`/calendar`)
+
+Page title `Calendar`. Month grid (Monday first). Tap a day to see that day's task list. Add a task with a title and optional note. Tick done, or delete.
 
 **Plot card** (grid, 1 / 2 / 3 cols):
 

@@ -113,6 +113,20 @@ export const harvestSchema = z.object({
   harvestDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date."),
 });
 
+export const todoSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(2, "Write a short task.")
+    .max(120, "Keep the task under 120 characters."),
+  notes: z
+    .string()
+    .trim()
+    .max(280, "Keep the note under 280 characters.")
+    .optional(),
+  dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date."),
+});
+
 export type ActionState = {
   error?: string;
   success?: string;
