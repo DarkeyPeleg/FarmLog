@@ -44,5 +44,6 @@ export async function createHarvestAction(
 
   revalidatePath(`/plots/${plotId}`);
   revalidatePath("/dashboard");
+  revalidatePath("/analytics");
   redirect(`/plots/${plotId}`);
 }

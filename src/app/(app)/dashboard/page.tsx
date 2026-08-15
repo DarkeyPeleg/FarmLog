@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AnalyticsCharts } from "@/components/analytics-charts";
 import { EmptyState } from "@/components/empty-state";
 import { KpiStat } from "@/components/kpi-stat";
 import { PlotCard } from "@/components/plot-card";
@@ -13,9 +12,7 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const session = await requireFarmer();
-  const { bundles, totals, byCrop, charts } = await getFarmerDashboard(
-    session.user.id,
-  );
+  const { bundles, totals } = await getFarmerDashboard(session.user.id);
   const profitTone =
     totals.grossProfit > 0 ? "profit" : totals.grossProfit < 0 ? "loss" : "default";
 
@@ -37,30 +34,6 @@ export default async function DashboardPage() {
         />
         <KpiStat label="Margin" value={formatPct(totals.profitMarginPct)} />
       </section>
-      <AnalyticsCharts
-        monthly={charts.monthly}
-        breakdown={charts.breakdown}
-        unitCosts={charts.unitCosts}
-      />
-      {byCrop.length > 1 ? (
-        <section>
-          <h2 className="text-lg font-semibold">By crop</h2>
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
-            {byCrop.map((row) => (
-              <div
-                key={row.cropType}
-                className="rounded-md border border-border bg-card p-4"
-              >
-                <p className="font-medium">{row.cropType}</p>
-                <p className="mt-2 font-mono text-sm tabular-nums text-muted-foreground">
-                  {formatGhs(row.totalCost)} cost · {formatGhs(row.totalRevenue)}{" "}
-                  revenue · {formatPct(row.profitMarginPct)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      ) : null}
       <section>
         <h2 className="text-lg font-semibold">Plots</h2>
         {bundles.length === 0 ? (

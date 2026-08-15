@@ -121,7 +121,8 @@ Dashboard also rolls up by crop. Metrics are computed on live rows (no cache). T
 
 1. Short landing with Sign in / Register
 2. Register / Login / Logout
-3. Dashboard: KPIs, monthly spend vs revenue, cost donut, unit-cost bars, plot cards
+3. Dashboard: KPIs and plot cards
+3b. Analytics: monthly spend vs revenue, cost donut, unit-cost bars, by-crop rollup
 4. Plot CRUD (including GPS)
 5. Plot detail: activities, harvests, computed panel
 6. Log activity (FR-2.2 categories)

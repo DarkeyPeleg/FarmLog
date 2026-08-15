@@ -2,6 +2,7 @@
 
 import {
   ChartBar,
+  ChartLine,
   List,
   MapTrifold,
   SignOut,
@@ -33,6 +34,7 @@ function navItems(role: AppUser["role"]) {
   }
   return [
     { href: "/dashboard", label: "Dashboard", icon: SquaresFour },
+    { href: "/analytics", label: "Analytics", icon: ChartLine },
     { href: "/plots", label: "Plots", icon: MapTrifold },
     { href: "/profile", label: "Profile", icon: UserCircle },
   ];

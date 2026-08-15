@@ -44,5 +44,6 @@ export async function createActivityAction(
 
   revalidatePath(`/plots/${plotId}`);
   revalidatePath("/dashboard");
+  revalidatePath("/analytics");
   redirect(`/plots/${plotId}`);
 }

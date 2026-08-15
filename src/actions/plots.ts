@@ -48,6 +48,7 @@ export async function createPlotAction(
     .returning({ id: plots.id });
 
   revalidatePath("/dashboard");
+  revalidatePath("/analytics");
   revalidatePath("/plots");
   redirect(`/plots/${created.id}`);
 }
@@ -93,6 +94,7 @@ export async function updatePlotAction(
     .where(and(eq(plots.id, plotId), eq(plots.userId, session.user.id)));
 
   revalidatePath("/dashboard");
+  revalidatePath("/analytics");
   revalidatePath("/plots");
   revalidatePath(`/plots/${plotId}`);
   redirect(`/plots/${plotId}`);
@@ -110,6 +112,7 @@ export async function deletePlotAction(plotId: string): Promise<ActionState | un
     .where(and(eq(plots.id, plotId), eq(plots.userId, session.user.id)));
 
   revalidatePath("/dashboard");
+  revalidatePath("/analytics");
   revalidatePath("/plots");
   redirect("/plots");
 }
@@ -132,6 +135,7 @@ export async function deleteActivityAction(
 
   revalidatePath(`/plots/${plotId}`);
   revalidatePath("/dashboard");
+  revalidatePath("/analytics");
 }
 
 export async function deleteHarvestAction(
@@ -150,4 +154,5 @@ export async function deleteHarvestAction(
 
   revalidatePath(`/plots/${plotId}`);
   revalidatePath("/dashboard");
+  revalidatePath("/analytics");
 }
