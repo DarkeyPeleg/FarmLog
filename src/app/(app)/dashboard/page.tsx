@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EmptyState } from "@/components/empty-state";
 import { KpiStat } from "@/components/kpi-stat";
 import { PlotCard } from "@/components/plot-card";
+import { RecentActivity } from "@/components/recent-activity";
 import { buttonVariants } from "@/components/ui/button";
 import { getFarmerDashboard } from "@/lib/queries";
 import { requireFarmer } from "@/lib/session";
@@ -12,7 +13,9 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const session = await requireFarmer();
-  const { bundles, totals } = await getFarmerDashboard(session.user.id);
+  const { bundles, totals, recentLogs } = await getFarmerDashboard(
+    session.user.id,
+  );
   const profitTone =
     totals.grossProfit > 0 ? "profit" : totals.grossProfit < 0 ? "loss" : "default";
 
@@ -34,6 +37,7 @@ export default async function DashboardPage() {
         />
         <KpiStat label="Margin" value={formatPct(totals.profitMarginPct)} />
       </section>
+      <RecentActivity logs={recentLogs} />
       <section>
         <h2 className="text-lg font-semibold">Plots</h2>
         {bundles.length === 0 ? (

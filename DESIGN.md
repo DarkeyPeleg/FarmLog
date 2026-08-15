@@ -313,7 +313,7 @@ Use the letters `n/a` for undefined metrics (`unitCost` when yield is 0). Do not
 
 KPI cell: `surface` + `line` border. Label (meta, muted). Figure (KPI, mono). Profit figure uses `profit` or `loss` colour **and** a prefix `+` / `-`.
 
-Under KPIs: **Plots** heading + `New plot` primary button, then plot cards. Charts live on `/analytics`, not here.
+Under KPIs: **Recent activity** (latest 8 activity and harvest logs, newest first). Each row links to the plot. Empty: `No activity yet.` Then **Plots** heading + plot cards. `New plot` sits in the page header. Charts live on `/analytics`, not here.
 
 ### 8.3b Analytics (`/analytics`)
 

@@ -18,7 +18,7 @@ import {
   unitCostByPlotAndSeason,
 } from "@/lib/profit-engine";
 import { toNumber } from "@/lib/utils";
-import { activityLabel } from "@/lib/validations";
+import { activityLabel, unitLabels } from "@/lib/validations";
 
 function asEnginePlot(plot: Plot, activities: FarmActivity[], harvests: HarvestLog[]) {
   return {
@@ -74,6 +74,18 @@ export async function getPlotBundle(plotId: string, userId: string) {
   };
 }
 
+export type RecentLog = {
+  kind: "activity" | "harvest";
+  id: string;
+  plotId: string;
+  plotName: string;
+  date: string;
+  title: string;
+  detail: string | null;
+  amount: number;
+  activityType: string | null;
+};
+
 export async function getFarmerDashboard(userId: string) {
   const farmerPlots = await db
     .select()
@@ -88,6 +100,7 @@ export async function getFarmerDashboard(userId: string) {
       totals: empty,
       byCrop: [],
       charts: { monthly: [], breakdown: [], unitCosts: [] },
+      recentLogs: [],
     };
   }
 
@@ -174,7 +187,53 @@ export async function getFarmerDashboard(userId: string) {
     ),
   };
 
-  return { bundles, totals, byCrop, charts };
+  const plotNameById = new Map(
+    farmerPlots.map((plot) => [plot.id, plot.plotName]),
+  );
+
+  const recentLogs = [
+    ...activities.map((row) => ({
+      kind: "activity" as const,
+      id: row.id,
+      plotId: row.plotId,
+      plotName: plotNameById.get(row.plotId) ?? "Plot",
+      date: row.activityDate,
+      sortAt:
+        row.createdAt instanceof Date
+          ? row.createdAt.getTime()
+          : new Date(row.createdAt).getTime(),
+      title: activityLabel(row.activityType),
+      detail: row.description,
+      amount: toNumber(row.costGhs),
+      activityType: row.activityType,
+    })),
+    ...harvests.map((row) => ({
+      kind: "harvest" as const,
+      id: row.id,
+      plotId: row.plotId,
+      plotName: plotNameById.get(row.plotId) ?? "Plot",
+      date: row.harvestDate,
+      sortAt:
+        row.createdAt instanceof Date
+          ? row.createdAt.getTime()
+          : new Date(row.createdAt).getTime(),
+      title: "Harvest",
+      detail: `${toNumber(row.quantity)} ${unitLabels[row.unitOfMeasure] ?? row.unitOfMeasure}`,
+      amount: toNumber(row.quantity) * toNumber(row.marketPricePerUnit),
+      activityType: null as string | null,
+    })),
+  ]
+    .sort((a, b) => {
+      const byDate = b.date.localeCompare(a.date);
+      if (byDate !== 0) {
+        return byDate;
+      }
+      return b.sortAt - a.sortAt;
+    })
+    .slice(0, 8)
+    .map(({ sortAt: _sortAt, ...row }) => row);
+
+  return { bundles, totals, byCrop, charts, recentLogs };
 }
 
 export async function getAdminCounts() {
