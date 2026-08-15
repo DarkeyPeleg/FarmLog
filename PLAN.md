@@ -38,7 +38,7 @@ A farmer records plot expenses and harvests, then sees cost per unit, revenue, a
 | DB | Neon Postgres |
 | Validation | Zod |
 | Tests | Vitest on the profit engine only |
-| Host | Vercel (after the loop works) |
+| Host | Vercel (`farmlog` on the Pelitech team) |
 
 Roles: Farmer (own plots only) + one seeded Admin (counts). No buyer role.
 
@@ -180,6 +180,22 @@ flowchart TB
 ```
 
 Ownership checks on the server: `plot.user_id === session.user.id`. Zod on all writes. No secrets in git.
+
+---
+
+## Deploy (Vercel)
+
+Project: `farmlog` on the Pelitech team. Git: `DarkeyPeleg/FarmLog`, production branch `main`.
+
+Set these on Vercel for Production, Preview, and Development:
+
+| Variable | Notes |
+| --- | --- |
+| `DATABASE_URL` | Neon **pooled** connection string |
+| `AUTH_SECRET` | `openssl rand -base64 32` |
+| `AUTH_URL` | Production URL, e.g. `https://farmlog-pelitech.vercel.app` (Preview can omit this; Auth.js uses `trustHost`) |
+
+Do not commit `.env.local`. After env vars are set, push to `main` or run `npx vercel --prod`.
 
 ---
 
