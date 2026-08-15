@@ -4,6 +4,7 @@ import {
   CalendarBlank,
   ChartBar,
   ChartLine,
+  CloudRain,
   List,
   MapTrifold,
   SignOut,
@@ -38,6 +39,7 @@ function navItems(role: AppUser["role"]) {
     { href: "/analytics", label: "Analytics", icon: ChartLine },
     { href: "/plots", label: "Plots", icon: MapTrifold },
     { href: "/calendar", label: "Calendar", icon: CalendarBlank },
+    { href: "/weather", label: "Weather", icon: CloudRain },
     { href: "/profile", label: "Profile", icon: UserCircle },
   ];
 }

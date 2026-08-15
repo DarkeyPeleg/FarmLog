@@ -211,12 +211,13 @@ CTA intent lock:
 │ Analytics│                              │
 │ Plots    │                              │
 │ Calendar │                              │
+│ Weather  │                              │
 │ [user]   │                              │
 └──────────┴──────────────────────────────┘
 ```
 
 - Desktop: 240px left sidebar, `surface` fill, 1px right `line`, sticky full height. Content stays `max-w-6xl`.
-- Nav: Dashboard, Analytics, Plots, Calendar, Profile. Admin sees Stats and Profile.
+- Nav: Dashboard, Analytics, Plots, Calendar, Weather, Profile. Admin sees Stats and Profile.
 - User block at the bottom of the sidebar: name, location if set, theme toggle, Log out.
 - Mobile `< 768px`: 64px top bar with wordmark + hamburger. Sheet from the left with the same items. Primary page CTA stays on the page, not inside the sheet.
 
@@ -321,6 +322,10 @@ Page title `Analytics`. Monthly spend vs revenue, cost by activity, unit cost by
 ### 8.3c Calendar (`/calendar`)
 
 Page title `Calendar`. Month grid (Monday first). Tap a day to see that day's task list. Add a task with a title and optional note. Tick done, or delete.
+
+### 8.3d Weather (`/weather`)
+
+Page title `Weather`. Sample 7-day forecast (not live). Today featured, then six days: temperature, rain chance, humidity, wind.
 
 **Plot card** (grid, 1 / 2 / 3 cols):
 

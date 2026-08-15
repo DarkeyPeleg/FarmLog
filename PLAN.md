@@ -133,6 +133,7 @@ Dashboard also rolls up by crop. Metrics are computed on live rows (no cache). T
 3. Dashboard: KPIs and plot cards
 3b. Analytics: monthly spend vs revenue, cost donut, unit-cost bars, by-crop rollup
 3c. Calendar: month view with per-day to-do list
+3d. Weather: sample 7-day forecast (mock data)
 4. Plot CRUD (including GPS)
 5. Plot detail: activities, harvests, computed panel
 6. Log activity (FR-2.2 categories)
