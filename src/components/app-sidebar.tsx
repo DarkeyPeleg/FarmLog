@@ -70,8 +70,8 @@ function SidebarNav({
               className={cn(
                 "inline-flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium transition-colors duration-200",
                 active
-                  ? "border-l-2 border-primary bg-secondary text-primary"
-                  : "border-l-2 border-transparent text-muted-foreground hover:bg-secondary hover:text-foreground",
+                  ? "bg-secondary text-foreground"
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground",
               )}
             >
               <Icon size={20} weight="regular" aria-hidden />

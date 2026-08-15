@@ -11,7 +11,7 @@ export function EmptyState({
   actionLabel?: string;
 }) {
   return (
-    <div className="rounded-md border border-border bg-card p-6">
+    <div className="rounded-md border border-dashed border-border bg-card p-6 md:p-8">
       <p className="text-sm text-muted-foreground">{message}</p>
       {actionHref && actionLabel ? (
         <Button asChild className="mt-4">

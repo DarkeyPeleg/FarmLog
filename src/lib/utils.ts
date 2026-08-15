@@ -53,3 +53,14 @@ export function formatDate(isoDate: string): string {
 export function todayIso(): string {
   return new Date().toISOString().slice(0, 10);
 }
+
+export function displayCrop(crop: string): string {
+  if (!crop) {
+    return crop;
+  }
+  return crop.charAt(0).toUpperCase() + crop.slice(1);
+}
+
+export function formatGps(latitude: number, longitude: number): string {
+  return `${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+}

@@ -28,7 +28,7 @@ export function DeletePlotButton({
 
   return (
     <>
-      <Button variant="destructive" onClick={() => setOpen(true)}>
+      <Button variant="outline" onClick={() => setOpen(true)}>
         Delete plot
       </Button>
       {open ? (
